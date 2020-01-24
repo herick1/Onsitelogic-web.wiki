@@ -10,9 +10,10 @@
 | 6 |Actualización de la asistencia de un participante     |
 | 7 |Buscador de un participante     |
 | 8 |Validaciones por parte del front-End y por el Back-end de los participantes   |
-| 9 |Creación de un evento          |
-| 10 |Actualización de un evento      | 
-| 11 |Eliminación de un evento     |
-| 12 |Buscador de un evento     |
-| 13 |Validaciones por parte del front-End y por el Back-end de los eventos   |
-| 14 |Base de datos y migraciones     |
+| 9 |Vista principal de participantes           |
+| 10 |Creación de un evento          |
+| 11 |Actualización de un evento      | 
+| 12 |Eliminación de un evento     |
+| 13 |Buscador de un evento     |
+| 14 |Validaciones por parte del front-End y por el Back-end de los eventos   |
+| 15 |Base de datos y migraciones     |
