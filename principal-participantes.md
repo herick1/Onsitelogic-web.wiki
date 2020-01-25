@@ -18,7 +18,8 @@ Route::resource('participantes', 'ParticipanteController');
 
 ```
 este archivo lo puedes encontrar en la ruta \Onsitelogic-web\routes\web.php
-Esto lo que hacer las llamadas get de la pagina inicial
+
+Esto lo que hace es las llamadas get a la pagina inicial
 
 * Controller
 
@@ -43,11 +44,13 @@ Esto lo que hacer las llamadas get de la pagina inicial
 
 ```
 este archivo lo puedes encontrar en la ruta \Onsitelogic-web\app\Http\Controllers\ParticipanteController.php
-Esto lo que hacer  la llamada a la base de datos para llenar a los partcipantes para poder llenar la tabla de participantes , junto con esto se llena el select de eventos y se le pasa tambien para un select que se encuentra en el create los estados a llenar, las demas variables son inicializadas en null ya que corresponden a otras funcionalidades cuando se inicializa de nuevo la vista del index.
+
+Esto lo que hace es la llamada a la base de datos para llenar a los partcipantes para poder llenar la tabla de participantes , junto con esto se llena el select de eventos y se le pasa tambien para un select que se encuentra en el create los estados a llenar, las demas variables son inicializadas en null ya que corresponden a otras funcionalidades cuando se inicializa de nuevo la vista del index.
 
 * View
 
 este archivo lo puedes encontrar en la ruta \Onsitelogic-web\resources\views\participantes\index.blade.php
+
 En este archivo se llena la tabla con los participantes, el select de eventos y se abren los mensajes de exito o fracaso de una transación, no se incluye codigo ya que algunos componentes se especifican mas adelante 
 
 

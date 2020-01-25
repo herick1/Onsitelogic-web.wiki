@@ -16,4 +16,5 @@
 | 12 |Eliminación de un evento     |
 | 13 |Buscador de un evento     |
 | 14 |Validaciones por parte del front-End y por el Back-end de los eventos   |
-| 15 |Base de datos y migraciones     |
+| 15 |Lugares, select dinamico     |
+| 16 |Base de datos y migraciones     |
