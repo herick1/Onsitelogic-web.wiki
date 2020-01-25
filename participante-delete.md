@@ -1,12 +1,12 @@
-# Pagina de eliminación de un participante
+# Página de eliminación de un participante
 
-Esta pagina lo compone principalmente un modal que se abre cuando pulsas sobre el boton de delete en un participante (punto 1 de la imagen), a su vez se abre el modal ( punto 2 de la imagen), para que se pueda dar click al boton de delete o close segun sea el caso (punnto 3 de la imagen).
+Esta página la compone principalmente un modal que se abre cuando pulsas sobre el botón de “Delete” en un participante (punto 1 de la imagen), a su vez se abre el modal ( punto 2 de la imagen), para que se pueda dar click al botón de Delete o Close, según sea el caso (punto 3 de la imagen).
 
 
 ![](https://github.com/herick1/Onsitelogic-web/blob/master/public/captures/participante-delete.png)
 
 
-## Codigo asociado a esta vista:
+## Código asociado a esta vista:
 
 * Router:
 
@@ -16,7 +16,7 @@ Esta pagina lo compone principalmente un modal que se abre cuando pulsas sobre e
 Route::resource('participantes', 'ParticipanteController');
 
 ```
-este archivo lo puedes encontrar en la ruta \Onsitelogic-web\routes\web.php
+Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\routes\web.php
 
 Esto lo que hace es hacer las llamadas delete a la función destroy del ParticipanteController para la eliminación del participante.
 
@@ -46,10 +46,9 @@ Esto lo que hace es hacer las llamadas delete a la función destroy del Particip
         return view('participantes.index' , compact('participantes_lista', 'eventos', 'estados', 'eventoAntesSeleccionado', 'mensajeDeexito'));
     }
 ```
-este archivo lo puedes encontrar en la ruta \Onsitelogic-web\app\Http\Controllers\ParticipanteController.php
+Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\app\Http\Controllers\ParticipanteController.php
 
-Esto lo que hace es la llamada delete del participante y con la id pasada por parametro se ejecuta un stored procedured que elimina al participante (para ver este este estored procedured puede visitar la sección de base de datos y migraciones de esta wiki), despues de esto se llama a las funciones basicas con sus respectivos selects que pintan la vista del index (para mayor información visitar la pagina de la pagina principal de participantes de esta wiki). 
-
+Esto lo que hace es la llamada delete del participante y con la ID pasada por parámetro, en esta función se ejecuta un Stored Procedured que elimina al participante (para ver este esté Stored Procedured puede visitar la sección de base de datos y migraciones de esta wiki), después de esto se llama a las funciones básicas con sus respectivos Selects que pintan la vista del Index (para mayor información visitar la página de la página principal de participantes de esta wiki).
 
 * View
 
@@ -84,7 +83,7 @@ Esto lo que hace es la llamada delete del participante y con la id pasada por pa
         </div>
     </div>
 ```
-este archivo lo puedes encontrar en la ruta \Onsitelogic-web\resources\views\participantes\tabla.blade.php
+Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\resources\views\participantes\tabla.blade.php
 
-En este archivo se encuentra primero  un boton que al pulsarlo te despliegaun modal el cual te muestra el mensaje para la eliminación, en este se llena el formulario y si se da click en el boton delete dentro del modal se ejecuta el formulario de lla función destroy del participante.
+En este archivo se encuentra primero  un botón que al pulsarlo te despliega un modal, el cual te muestra el mensaje para la eliminación, en este se llena el formulario y si se da click en el botón Delete dentro del modal se ejecuta el formulario de llama a la función destroy del participante.
 

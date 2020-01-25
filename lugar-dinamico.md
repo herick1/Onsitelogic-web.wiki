@@ -1,12 +1,12 @@
-# Pagina del manejo de lugares dinamicamente en el create y update
+# Página del manejo de lugares dinamicamente en el create y update
 
-Una particularidad interesante es el hecho del llenado dinamico del Lugar para la dirección del participante o del evento
+Una particularidad interesante es el hecho del llenado dinámico del Lugar para la dirección del participante o del evento.
 
-esto se hace con la ayuda de contenedores y vistas dinamicas para el llenado del select y sera explicado a continuación
+Esto se hace con la ayuda de contenedores y vistas dinámicas para el llenado del Select y será explicado a continuación.
 
 ![](https://github.com/herick1/Onsitelogic-web/blob/master/public/captures/lugar-select.png)
 
-primero en la vista create o update se tienen tres contenedores en html siempre
+Primero en la vista Create o Update se tienen tres contenedores en html siempre.
 
 ``` HTML
     <label for="lugar"><b>Address</b></label>
@@ -35,7 +35,7 @@ primero en la vista create o update se tienen tres contenedores en html siempre
     </div>  
 
 ```
-El cual el coontenedor del estado se llena estaticamente ya que corresponde al primer select que no es dinamico, pero los otros dos estan vacios y son llamados dinamicamente, para esto se ejecuta un script en este mismo html para que capture los cambios provenientes del select de estado y de municipio
+El cual el contenedor del estado se llena estáticamente ,ya que corresponde al primer Select el cual no es dinámico, los otros dos Select se llenan pero están vacíos, y estos son llamados dinámicamente, para esto se ejecuta un script en este mismo HTML para que capture los cambios provenientes del Select del estado y del municipio.
 
 ``` JavaScript
 
@@ -56,9 +56,9 @@ El cual el coontenedor del estado se llena estaticamente ya que corresponde al p
     }
 
 ```
-A su vez estos scripts lo que hacen es hacer una petición get con la información del select del muncipio o de la parroquia que necesiten para que estos seteen el valor de los contenedores en el html
+A su vez estos scripts lo que hacen es una petición Get con la información del Select del municipio o de la parroquia que necesiten, para que estos seteen el valor de los contenedores en el HTML.
 
-Estos sripts llaman a los siguientes routers
+Estos scripts llaman a los siguientes Routers.
 
 ``` PHP
 Route::get('/lugar/buscadorMunicipio','LugarController@buscadorMunicipio');
@@ -66,11 +66,11 @@ Route::get('/lugar/buscadorMunicipio','LugarController@buscadorMunicipio');
 Route::get('/lugar/buscadorParroquia','LugarController@buscadorParroquia');
 
 ```
-este archivo lo puedes encontrar en la ruta \Onsitelogic-web\routes\web.php
+Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\routes\web.php
 
-Estos router llaman a su vez a LugarController que dentro de él contiene la petición a la base de datos para que te devuelva dicho municipio o parroquia con el valor del request seleccionado , no se muestra aqui este codigo ya que representa todo el codigo ubicado en la ruta  \Onsitelogic-web\app\Http\Controllers\LugarController.php 
+Estos Routers llaman a su vez a LugarController, dentro de él contiene la petición a la base de datos que te devuelve dicho municipio o parroquia con el valor del Request seleccionado, no se muestra aquí este código ya que representa todo el código ubicado en la ruta \Onsitelogic-web\app\Http\Controllers\LugarController.php 
 
-A su vez dicho controlador llama a las siquientes vistas mencionadas para que en ellas se hagan los select y puedan ser capturados por los scripts como codigo html
+A su vez dicho controlador llama a las siguientes vistas, para que en ellas se pinte el HTML con los Select y puedan ser capturados por los scripts como código HTML.
 
 ``` PHP
 \Onsitelogic-web\resources\views\lugares\selectMunicipio.blade.php

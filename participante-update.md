@@ -1,12 +1,12 @@
-# Pagina de Actualización de un participante
+# Página de Actualización de un participante
 
-Esta pagina la compone principalmente un modal que se abre cuando pulsas sobre el boton de Update (punto 1 de la imagen) y se abre el modal ( punto 2 de la imagen), para darle click al boton de proceed y con esto poder realizar la actualización del participante
+Esta página la compone principalmente un modal que se abre cuando pulsas sobre el botón de Update (punto 1 de la imagen), se abre el modal ( punto 2 de la imagen), para darle click al botón de Proceed o Close según sea el caso, y con esto poder realizar la actualización del participante.
 
 
 ![](https://github.com/herick1/Onsitelogic-web/blob/master/public/captures/participante-update.png)
 
 
-Codigo asociado a esta vista
+## Código asociado a esta vista
 
 * Router:
 
@@ -18,7 +18,7 @@ Route::resource('participantes', 'ParticipanteController');
 ```
 este archivo lo puedes encontrar en la ruta \Onsitelogic-web\routes\web.php
 
-Esto lo que hace es hacer las llamadas get y post a la función edit y update del ParticipanteController segun sea el caso
+Esto lo que hace es las llamadas Get y Post a la funciones edit y update del ParticipanteController según sea el caso.
 
 * Controller
 
@@ -55,9 +55,9 @@ Esto lo que hace es hacer las llamadas get y post a la función edit y update de
     }
 
 ```
-este archivo lo puedes encontrar en la ruta \Onsitelogic-web\app\Http\Controllers\ParticipanteController.php
+Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\app\Http\Controllers\ParticipanteController.php
 
-Esto lo que hace es la llamada get para abrir la vista update y solo se le pasa por parametro la id de ese participante y este lo busca y genera un tabla con los atributos del participante y los campos correspondiente a su dirección como lo es el estado, el municipio y la parroquia a la cual corresponde y con estos datos llama a la vista edit para que la misma en lso imput pueda llenarse con estos datos
+Esto lo que hace es la llamada Get para abrir la vista Update y solo se le pasa por parámetro la ID de ese participante,  este lo busca y genera un tabla con los atributos del participante y los campos correspondiente a su dirección como lo es el estado, el municipio y la parroquia a la cual corresponde,  con estos datos llama a la vista edit para que la misma pueda pintarse con estos datos.
 
 
 ``` PHP
@@ -110,10 +110,9 @@ Esto lo que hace es la llamada get para abrir la vista update y solo se le pasa 
     }
 
 ```
-este archivo lo puedes encontrar en la ruta \Onsitelogic-web\app\Http\Controllers\ParticipanteController.php
+Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\app\Http\Controllers\ParticipanteController.php
 
-Esto lo que hace es la llamada put al momento de recibir un formulario del edit, y para esta función primero se validan que el request sea valido , posteriormente se hacen unas validaciones adicionales para el caso en que la parroquia sea nula o que el participante sea repetido, si el mismo cumple con todas estas validaciones entoncces se procede a llenar el stored procedured de actualizar al participante con los datos del request asociado (ver base de datos y migraciones en la wiki), posteriormente a esta actualización se crea un mensaje de exito para que sea mostrado en el index, y luego se hace de nuevo el llenado de los parametros que necesita el index de participante (ver pagina inicial de participantes aqui en la wiki).
-
+Esto lo que hace es la llamada Put al momento de recibir un formulario del edit, y para esta función primero se validan que el Request sea válido , posteriormente se hacen unas validaciones adicionales para el caso en que la parroquia sea nula o que el participante sea repetido, si el mismo cumple con todas estas validaciones entonces se procede a llenar el Stored Procedured de actualizar al participante con los datos del Request asociado (ver base de datos y migraciones en esta wiki), posteriormente a esta actualización se crea un mensaje de éxito para que sea mostrado en el Index,  luego se hace de nuevo el llenado de los parámetros que necesita el Index de participantes (ver página inicial de participantes aquí en la wiki).
 
 * View
 
@@ -158,11 +157,11 @@ Esto lo que hace es la llamada put al momento de recibir un formulario del edit,
 </form>
 
 ```
-este archivo lo puedes encontrar en la ruta \Onsitelogic-web\resources\views\participantes\tabla.blade.php
+Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\resources\views\participantes\tabla.blade.php
 
-En este archivo se llena lo que corresponde al modal para mostrar la actualización del participante con su respectivo modal interno para hacer la confirmación de dicha actualización, ademas de su respectivo formulario el cual esta contenido en lo que es la vista "participantes.update" , esta vista esta en la ruta \Onsitelogic-web\resources\views\participantes\update.blade.php , a diferencia de la vista de crear que esta incluida en el index esta es llamada dinamicamente por un script que se ejecuta cada vez que uno preciona el boton del update (ver imagen el punto 1) 
+En este archivo se llena lo que corresponde al modal para mostrar la actualización del participante con su respectivo modal interno para hacer la confirmación de dicha actualización, además de su respectivo formulario el cual está contenido en lo que es la vista "participantes.update" , esta vista está en la ruta \Onsitelogic-web\resources\views\participantes\update.blade.php , a diferencia de la vista de crear que está incluida en el index esta es llamada dinámicamente por un script que se ejecuta cada vez que uno presiona el botón del Update (ver imagen el punto 1).
 
-codigo del boton:
+Código del botón:
 
 ``` HTML
     <a data-toggle="modal" data-target="#actualizarModal{{$participante->id}}" >
@@ -172,7 +171,7 @@ codigo del boton:
     </a>
 ```
 
-codigo del script
+Código del script
 
 ``` JavaScript
     selecionadoActualizar = function(id){
@@ -184,11 +183,11 @@ codigo del script
     }
 ```
 
-con esto el script ejecuta una peetición get para traer el contendio del formulario del edit y pegarlo en el modal, y en el modal es donde se puede mandar la petición PUT para el update del participante
+Con esto el script ejecuta una petición Get para traer el contenido del formulario del edit y pegarlo en el modal, en el modal es donde se puede mandar la petición PUT para el update del participante.
 
 
 * Particularidades
 
-Una particularidad interesante es el hecho del llenado dinamico del Lugar para la dirección del participante para esto puede ver la seccion de lugar dinamico aqui en la wiki
+Una particularidad interesante es el hecho del llenado dinámico del Lugar para la dirección del participante para esto puede ver la sección de lugar dinámico aquí en esta wiki.
 
-Tambien esta el maneja de validaciones por parte del servidor , y del cliente para esto puede ver la seccion de validaciones aqui en la wiki
+También está el maneja de validaciones por parte del servidor , y del cliente para esto puede ver los archivos de Rules y Request dentro del código del repositorio.

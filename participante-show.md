@@ -1,12 +1,12 @@
-# Pagina de ver detalles de un participante
+# Página de ver detalles de un participante
 
-Esta pagina lo compone principalmente un modal que se abre cuando pulsas sobre la información basica de un participante (punto 1 de la imagen), a su vez se abre el modal con toda la información referida al participante( punto 2 de la imagen).
+Esta página la compone principalmente un modal que se abre cuando pulsas sobre la información básica de un participante (punto 1 de la imagen), a su vez se abre el modal con toda la información referida al participante( punto 2 de la imagen).
 
 
 ![](https://github.com/herick1/Onsitelogic-web/blob/master/public/captures/participante-show.png)
 
 
-## Codigo asociado a esta vista:
+## Código asociado a esta vista:
 
 * Router:
 
@@ -18,7 +18,7 @@ Route::resource('participantes', 'ParticipanteController');
 ```
 Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\routes\web.php
 
-Esto lo que hace es hacer la llamada get a la función ahow del ParticipanteController para la vista de los detalles del participante.
+Esto lo que hace es la llamada Get a la función show del ParticipanteController para la vista de los detalles del participante.
 
 * Controller
 
@@ -42,8 +42,7 @@ Esto lo que hace es hacer la llamada get a la función ahow del ParticipanteCont
 ```
 Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\app\Http\Controllers\ParticipanteController.php
 
-Esto lo que hace es la llamada get del participante y con la id pasada por parametro se ejecuta una función para tener al participante que cumpla con esa id y lo que hace a su vez es buscarlo para que traiga en las columnas del select la información referente a su ubicación y osteriormente se llena lo que es la vista show donde estan todos los campos de ese participante. 
-
+Esto lo que hace es la llamada Get del participante y con la ID pasada por parámetro, en esta se ejecuta una función para tener al participante que cumpla con esa ID,  y lo que hace a su vez es buscarlo para que traiga su información y la información referente a su ubicación, posteriormente se llena lo que es la vista show donde están todos los campos de ese participante. 
 
 
 * View
@@ -88,12 +87,12 @@ Esto lo que hace es la llamada get del participante y con la id pasada por param
 ```
 Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\resources\views\participantes\tabla.blade.php
 
-En este archivo se llena lo que corresponde a los botones que llaman al modal del show, el modal se llena dinamicamente, este sirve como contenedor de lo que es la llamda get hecha por los botones a la función partcipante.show.
+En este archivo se llena lo que corresponde a los botones que llaman al modal del show, el modal se llena dinámicamente, este sirve como contenedor de lo que es la llamada Get hecha por los botones a la función partcipante.show.
 
-El contendido del "contenedorDeModalShow" es la vista "participantes.show" , esta vista esta en la ruta \Onsitelogic-web\resources\views\participantes\show.blade.php , a diferencia de la vista de crear que esta incluida en el index esta es llamada dinamicamente por un script que se ejecuta cada vez que uno preciona los botones que tiene el participante (ver imagen el punto 1).
+El contenido del "contenedorDeModalShow" es la vista "participantes.show" , esta vista está en la ruta \Onsitelogic-web\resources\views\participantes\show.blade.php , a diferencia de la vista de crear que está incluida en el Index, esta es llamada dinámicamente por un script que se ejecuta cada vez que uno presiona los botones que tiene el participante (ver imagen el punto 1).
 
 
-codigo del script
+Código del script
 
 ``` JavaScript
     selecionadoShow = function(id){
@@ -105,6 +104,4 @@ codigo del script
     }
 ```
 
-Con esto el script ejecuta una petición get para traer el contendio de la vista show y pegarlo en el modal.
-
-
+Con esto el Script ejecuta una petición Get para traer el contenido de la vista show y pegarlo en el modal.

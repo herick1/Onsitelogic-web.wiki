@@ -1,12 +1,12 @@
-# Pagina principal de participantes
+# Página principal de participantes
 
-Esta pagina es la primera que se abre en nuestra aplicación, y en la misma se observa el layout con la barra lateral y horizontal (puntos 1 y 2 de la imagen), el select de eventos( punto 3 de la imagen) , el imput del buscador (punto 4 de la imagen) , y todos los botones referentes a lo que es el CRUD de participantes(punsto 5 , 6 y 7 de la imagen)
+Esta página es la primera que se abre en nuestra aplicación, y en la misma se observa el layout con la barra lateral y horizontal (puntos 1 y 2 de la imagen), el Select HTML de eventos (punto 3 de la imagen), el input del buscador (punto 4 de la imagen), y todos los botones referentes a lo que es el CRUD de participantes(puntos 5, 6 y 7 de la imagen).
 
 
 ![](https://github.com/herick1/Onsitelogic-web/blob/master/public/captures/pantalla-principal-participante.png)
 
 
-Codigo asociado a esta vista
+## Código asociado a esta vista
 
 * Router:
 
@@ -17,9 +17,9 @@ Route::get('/', [ 'as' => 'home' , 'uses'=> 'ParticipanteController@index' ]);
 Route::resource('participantes', 'ParticipanteController');
 
 ```
-este archivo lo puedes encontrar en la ruta \Onsitelogic-web\routes\web.php
+Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\routes\web.php
 
-Esto lo que hace es las llamadas get a la pagina inicial
+Esto lo que hace es las llamadas get a la pagina inicial.
 
 * Controller
 
@@ -43,16 +43,15 @@ Esto lo que hace es las llamadas get a la pagina inicial
     }
 
 ```
-este archivo lo puedes encontrar en la ruta \Onsitelogic-web\app\Http\Controllers\ParticipanteController.php
+Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\app\Http\Controllers\ParticipanteController.php
 
-Esto lo que hace es la llamada a la base de datos para llenar a los partcipantes para poder llenar la tabla de participantes , junto con esto se llena el select de eventos y se le pasa tambien para un select que se encuentra en el create los estados a llenar, las demas variables son inicializadas en null ya que corresponden a otras funcionalidades cuando se inicializa de nuevo la vista del index.
+Esto lo que hace es la llamada a la base de datos para llenar a los participantes para poder llenar la tabla de participantes , junto con esto se llena el Select HTML de eventos, y se le pasa también para un Select que se encuentra en el Create de los estados a llenar, las demás variables son inicializadas en null ya que corresponden a otras funcionalidades cuando se inicializa de nuevo la vista del Index.
 
 * View
 
-este archivo lo puedes encontrar en la ruta \Onsitelogic-web\resources\views\participantes\index.blade.php
+Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\resources\views\participantes\index.blade.php
 
-En este archivo se llena la tabla con los participantes, el select de eventos y se abren los mensajes de exito o fracaso de una transación, no se incluye codigo ya que algunos componentes se especifican mas adelante 
-
+En este archivo se llena la tabla con los participantes, el Select HTML de eventos y se abren los mensajes de éxito o fracaso de una transacción, no se incluye código ya que algunos componentes se especifican más adelante en esta wiki.
 
 
 

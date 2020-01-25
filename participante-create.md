@@ -1,12 +1,12 @@
-# Pagina de creación de un participante
+# Página de creación de un participante
 
-Esta pagina lo componen principalmente un modal que se abre cuando pulsas sobre el boton de create a participant (punto 1 de la imagen) y se abre el modal ( punto 2 de la imagen) para por ultimo darle click al boton de proceed para poder realizar la creación del participante
+Esta página la componen principalmente un modal que se abre cuando pulsas sobre el botón de “Create a participant” (punto 1 de la imagen), y se abre el modal ( punto 2 de la imagen) para por ultimo darle click al botón de Proceed o Close según sea el caso, y con esto realizar la creación del participante.
 
 
 ![](https://github.com/herick1/Onsitelogic-web/blob/master/public/captures/participante-create.png)
 
 
-Codigo asociado a esta vista
+## Código asociado a esta vista.
 
 * Router:
 
@@ -16,9 +16,9 @@ Codigo asociado a esta vista
 Route::resource('participantes', 'ParticipanteController');
 
 ```
-este archivo lo puedes encontrar en la ruta \Onsitelogic-web\routes\web.php
+Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\routes\web.php
 
-Esto lo que hace es hacer las llamadas get y post a la función store y create del ParticipanteController segun sea el caso
+Esto lo que hace es hacer las llamadas Get y Post a las funciones Store y Create del ParticipanteController según sea el caso.
 
 * Controller
 
@@ -33,9 +33,9 @@ Esto lo que hace es hacer las llamadas get y post a la función store y create d
     }
 
 ```
-este archivo lo puedes encontrar en la ruta \Onsitelogic-web\app\Http\Controllers\ParticipanteController.php
+Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\app\Http\Controllers\ParticipanteController.php
 
-Esto lo que hace es la llamada get para abrir la vista create y solo se le pasa por parametro los estados ya que estos son necesarios para el select adentro del mismo
+Esto lo que hace es la llamada Get para abrir la vista Create,  solo se le pasa por parámetro los estados, ya que estos son necesarios para el Select del HTML adentro del mismo.
 
 
 ``` PHP
@@ -124,9 +124,9 @@ Esto lo que hace es la llamada get para abrir la vista create y solo se le pasa 
         return view('participantes.index' , compact('participantes_lista', 'eventos', 'estados', 'eventoAntesSeleccionado', 'mensajeDeexito'));
     }
 ```
-este archivo lo puedes encontrar en la ruta \Onsitelogic-web\app\Http\Controllers\ParticipanteController.php
+Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\app\Http\Controllers\ParticipanteController.php
 
-Esto lo que hace es la llamada post al momento de recibir un formulario del create, y para esta función primero se validan que el request sea valido , posteriormente se hacen unas validaciones adicionales para el caso en que la parroquia sea nula o que el participante sea repetido, si el mismo cumple con todas estas validaciones entoncces se procede a llenar el stored procedured de insertar con lso datos del request asociado (ver base de datos y migraciones en la wiki) , posteriormente a esta creación se llama al participante para obtener su id asignada y poder asi llenar el otro stored procedured que es referente a la tabla de muchos a muchos de "historial_participante_evento" en el cual se enlaza ese participante con todos los eventos, luego de esto se crea un mensaje de exito para que sea mostrado en el index, y luego se hace de nuevo el llenado de los parametros que necesita el index de participante (ver pagina inicial de participantes aqui en la wiki).
+Esto lo que hace es la llamada Post al momento de recibir un formulario del Create, y para esta función primero se valida que el Request sea válido, posteriormente se hacen unas validaciones adicionales para el caso en que la parroquia sea nula o que el participante sea repetido, si el mismo cumple con todas estas validaciones entonces se procede a llenar el Stored Procedured de insertar con los datos del Request asociado (ver base de datos y migraciones en esta wiki) , posteriormente a esta creación se llama al participante para obtener su ID asignada y poder así llenar el otro Stored Procedured que es referente a la tabla N:N de "historial_usuario_evento" en la cual se enlaza ese participante con todos los eventos, luego de esto se crea un mensaje de éxito para que sea mostrado en el Index, y luego se hace de nuevo el llenado de los parámetros que necesita el Index de participante (ver página inicial de participantes aquí en esta wiki).
 
 
 * View
@@ -173,14 +173,13 @@ Esto lo que hace es la llamada post al momento de recibir un formulario del crea
     </form>
 
 ```
-este archivo lo puedes encontrar en la ruta \Onsitelogic-web\resources\views\participantes\index.blade.php
+Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\resources\views\participantes\index.blade.php
 
-En este archivo se llena lo que corresponde al modal para mostrar la creación del participante con su respectivo modl interno para hacer la confirmación de dicha creación, ademas de su respectivo formulario el cual esta contenido en lo que es la vista "participantes.create" , esta vista esta en la ruta \Onsitelogic-web\resources\views\participantes\create.blade.php
+En este archivo se llena lo que corresponde al modal para mostrar la creación del participante con su respectivo modal interno para hacer la confirmación de dicha creación, además de su respectivo formulario el cual está contenido en lo que es la vista "participantes.create" , esta vista está en la ruta \Onsitelogic-web\resources\views\participantes\create.blade.php
 
 
 * Particularidades
 
-Una particularidad interesante es el hecho del llenado dinamico del Lugar para la dirección del participante para esto puede ver la seccion de lugar dinamico aqui en la wiki
+Una particularidad interesante es el hecho del llenado dinámico del Lugar para la dirección del participante para esto puede ver la sección de lugar dinámico aquí en esta wiki.
 
-Tambien esta el maneja de validaciones por parte del servidor , y del cliente para esto puede ver la seccion de validaciones aqui en la wiki
-
+También está el maneja de validaciones por parte del servidor , y del cliente para esto puede ver los archivos de Rules y Request dentro del código del repositorio.

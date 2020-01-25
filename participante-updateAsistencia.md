@@ -1,12 +1,12 @@
-# Pagina de Actualización de asistencia de un participante
+# Página de Actualización de asistencia de un participante
 
-Esta pagina la compone principalmente botones y un modal que se abre cuando pulsas sobre el boton de No (punto 2 de la imagen) el corresponde a que no hayas seleccionado ningun evento previamente (punto 1 de la imagen)y se abre el modal de equivocación ( punto 3 de la imagen), en caso de qu la asistencia se cambie correctamente hay que selecionar un evento punto 4 de la imagen) y clickiar sobre los botones (Yes/No) segun sea el caso (punto 5 de la imagen).
+Esta página la compone principalmente botones y un modal que se abre cuando pulsas sobre el botón de “No” (punto 2 de la imagen) , él corresponde a que no hayas seleccionado ningún evento previamente (punto 1 de la imagen), y se abre el modal de equivocación ( punto 3 de la imagen), en caso de que la asistencia se cambie correctamente hay que seleccionar un evento(punto 4 de la imagen), y hacer click sobre los botones (Yes/No) según sea el caso (punto 5 de la imagen).
 
 
 ![](https://github.com/herick1/Onsitelogic-web/blob/master/public/captures/participante-updateAsistencia.png)
 
 
-Codigo asociado a esta vista
+## Código asociado a esta vista
 
 * Router:
 
@@ -21,7 +21,7 @@ Route::get('UpdateAsistencia/{id?}/{asistencia?}', 'ParticipanteController@index
 ```
 Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\routes\web.php
 
-Esto lo que hace es hacer las llamadas post a la función UpdateAsistencia del ParticipanteController, ademas existe un get para esta función por si se ocurre el caso de que quieres refrescar la pagna y esta en URL esta opción activada no explote la aplicación.
+Esto lo que hace es hacer las llamadas post a la función UpdateAsistencia del ParticipanteController, además existe un Get para esta función por si ocurre el caso de que quieres refrescar la página y está en esta URL y así no explote la aplicación.
 
 
 * Controller
@@ -63,7 +63,7 @@ Esto lo que hace es hacer las llamadas post a la función UpdateAsistencia del P
 ```
 Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\app\Http\Controllers\ParticipanteController.php
 
-Esto lo que hace es la llamada post para cambiar la asistencia de los participantes, par esto se pasa por parametro la id correspondiente de la tabla "historial_usuario_evento" y el valor boleano de la asistencia (1/0) y este llama a su vez a un stored procedured que actualiza dicha información, despues de esto lo que se hace es el llenado normal de la tabla index con sus respectivos parametros (para ver mas información visitar la pagina principal de los participantes en esta wiki).
+Esto lo que hace es la llamada Post para cambiar la asistencia de los participantes, para esto se pasa por parámetro la ID correspondiente de la tabla "historial_usuario_evento" y el valor booleano de la asistencia (1/0), este llama a su vez a un Stored Procedured que actualiza dicha información, después de esto lo que se hace es el llenado normal del Index con sus respectivos parámetros (para ver más información visitar la página principal de los participantes en esta wiki).
 
 
 * View
@@ -120,4 +120,4 @@ Esto lo que hace es la llamada post para cambiar la asistencia de los participan
 ```
 Este archivo lo puedes encontrar en la ruta \Onsitelogic-web\resources\views\participantes\tabla.blade.php
 
-En este archivo se llena lo que corresponde a los botones como sea el caso de que no se haya seleccionado ningun evento anteriormente y se mueste el modal, o que si se hay seleccionado un evento y se puede  hacer la llamada a la funcion UpdateAsistencia.
+En este archivo se llena lo que corresponde a los botones como sea el caso de que no se haya seleccionado ningún evento anteriormente y se muestre el modal, o que si se hay seleccionado un evento y se puede  hacer la llamada a la función UpdateAsistencia.
