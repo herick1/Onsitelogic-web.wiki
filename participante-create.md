@@ -182,4 +182,5 @@ En este archivo se llena lo que corresponde al modal para mostrar la creación d
 
 Una particularidad interesante es el hecho del llenado dinamico del Lugar para la dirección del participante para esto puede ver la seccion de lugar dinamico aqui en la wiki
 
+Tambien esta el maneja de validaciones por parte del servidor , y del cliente para esto puede ver la seccion de validaciones aqui en la wiki
 

@@ -9,12 +9,10 @@
 | 5 |Eliminación de un participante     |
 | 6 |Detalle de un participante     |
 | 7 |Buscador de un participante     |
-| 8 |Validaciones por parte del front-End y por el Back-end de los participantes   |
-| 9 |Vista principal de eventos           |
-| 10 |Creación de un evento          |
-| 11 |Actualización de un evento      | 
-| 12 |Eliminación de un evento     |
-| 13 |Buscador de un evento     |
-| 14 |Validaciones por parte del front-End y por el Back-end de los eventos   |
-| 15 |Lugares, select dinamico     |
-| 16 |Base de datos y migraciones     |
+| 8 |Vista principal de eventos           |
+| 9 |Creación de un evento          |
+| 10 |Actualización de un evento      | 
+| 11 |Eliminación de un evento     |
+| 12 |Buscador de un evento     |
+| 13 |Lugares, select dinamico     |
+| 14 |Base de datos y migraciones     |
